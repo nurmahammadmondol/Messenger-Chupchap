@@ -1,5 +1,6 @@
 "use client";
 
+import { MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React from "react";
@@ -68,8 +69,8 @@ const Navbar = ({ children }) => {
       ),
     },
     {
-      name: "Profile",
-      href: "/profile",
+      name: "Find People",
+      href: "/findpeople",
       icon: (
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -81,11 +82,14 @@ const Navbar = ({ children }) => {
           strokeLinejoin="round"
           className="size-5"
         >
-          <circle cx="12" cy="8" r="4" />
-          <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M3 21v-2a6 6 0 0 1 12 0v2" />
+          <path d="M16 3.1a4 4 0 0 1 0 7.8" />
+          <path d="M21 21v-2a6 6 0 0 0-4-5.7" />
         </svg>
       ),
     },
+
     {
       name: "Settings",
       href: "/settings",
@@ -113,11 +117,11 @@ const Navbar = ({ children }) => {
       <nav className="navbar fixed top-0 z-50 w-full bg-base-100 shadow-sm">
         {/* Logo */}
         <Link href="/" className="flex items-center">
-          <div className="flex size-10 items-center justify-center rounded-xl bg-red-500 text-white">
-            <span className="text-xl font-bold">C</span>
+          <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-2xl bg-red-500">
+            <MessageCircle size={20} className="text-white" />
           </div>
 
-          <div className="hidden md:flex px-4 text-2xl font-bold">Chupchap</div>
+          <div className="hidden md:flex px-2 text-2xl font-bold">Chupchap</div>
         </Link>
 
         {/* Search */}
@@ -138,18 +142,20 @@ const Navbar = ({ children }) => {
         </label>
 
         {/* Profile Picture */}
-        <div className="avatar ml-3 mr-3">
-          <div className="w-10 rounded-full">
-            <img
-              alt="Profile"
-              src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
-            />
+        <Link href="/profile">
+          <div className="avatar ml-3 mr-3">
+            <div className="w-10 rounded-full">
+              <img
+                alt="Profile"
+                src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+              />
+            </div>
           </div>
-        </div>
+        </Link>
       </nav>
 
       {/* Desktop Sidebar */}
-      <aside className="fixed left-0 top-16 hidden h-[calc(100vh-4rem)] w-64 border border-base-300 bg-base-100 lg:flex lg:flex-col">
+      <aside className="fixed left-0 top-16 hidden h-[calc(100vh-4rem)] w-56 border border-base-300 bg-base-100 lg:flex lg:flex-col">
         {/* Sidebar Logo */}
 
         {/* Desktop Menu */}
