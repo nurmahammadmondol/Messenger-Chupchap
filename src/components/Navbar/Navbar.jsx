@@ -47,27 +47,7 @@ const Navbar = ({ children }) => {
         </svg>
       ),
     },
-    {
-      name: "Groups",
-      href: "/groups",
-      icon: (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="size-5"
-        >
-          <circle cx="9" cy="7" r="4" />
-          <path d="M3 21v-2a6 6 0 0 1 12 0v2" />
-          <path d="M16 3.1a4 4 0 0 1 0 7.8" />
-          <path d="M21 21v-2a6 6 0 0 0-4-5.7" />
-        </svg>
-      ),
-    },
+    
     {
       name: "Find People",
       href: "/findpeople",
@@ -121,7 +101,7 @@ const Navbar = ({ children }) => {
             <MessageCircle size={20} className="text-white" />
           </div>
 
-          <div className="hidden md:flex px-2 text-2xl font-bold">Chupchap</div>
+          <div className="hidden md:flex px-2 text-2xl font-bold"><span className="text-red-500">𝓒hup</span>chap</div>
         </Link>
 
         {/* Search */}
@@ -147,7 +127,7 @@ const Navbar = ({ children }) => {
             <div className="w-10 rounded-full">
               <img
                 alt="Profile"
-                src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+                src="https://i.ibb.co.com/Whstj0x/Clg-pic.png"
               />
             </div>
           </div>
@@ -155,7 +135,7 @@ const Navbar = ({ children }) => {
       </nav>
 
       {/* Desktop Sidebar */}
-      <aside className="fixed left-0 top-16 hidden h-[calc(100vh-4rem)] w-56 border border-base-300 bg-base-100 lg:flex lg:flex-col">
+      <aside className="fixed left-0 top-16 hidden h-[calc(100vh-4rem)] w-60 border border-base-300 bg-base-100 lg:flex lg:flex-col">
         {/* Sidebar Logo */}
 
         {/* Desktop Menu */}

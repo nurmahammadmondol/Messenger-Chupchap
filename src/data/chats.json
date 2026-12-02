@@ -1,0 +1,181 @@
+[
+  {
+    "id": 1,
+    "name": "Ayesha Rahman",
+    "avatar": "https://i.pravatar.cc/150?img=12",
+    "online": true,
+    "time": "2m",
+    "lastMessage": "Are we still meeting today?",
+    "unread": 0,
+    "messages": [
+      {
+        "id": 1,
+        "text": "Hey! How have you been?",
+        "time": "10:32 AM",
+        "sender": "other"
+      },
+      {
+        "id": 2,
+        "text": "I'm good! Let's catch up soon.",
+        "time": "10:34 AM",
+        "sender": "me"
+      },
+      {
+        "id": 3,
+        "text": "That sounds wonderful 😊",
+        "time": "10:35 AM",
+        "sender": "other"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Tanvir Hasan",
+    "avatar": "https://i.pravatar.cc/150?img=13",
+    "online": false,
+    "time": "15m",
+    "lastMessage": "Sent you a photo",
+    "unread": 2,
+    "messages": [
+      {
+        "id": 1,
+        "text": "Hello Tanvir!",
+        "time": "10:20 AM",
+        "sender": "me"
+      },
+      {
+        "id": 2,
+        "text": "Sent you a photo",
+        "time": "10:25 AM",
+        "sender": "other"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Design Team",
+    "avatar": "https://i.pravatar.cc/150?img=20",
+    "online": true,
+    "time": "1h",
+    "lastMessage": "Rabi: Looks great!",
+    "unread": 0,
+    "messages": [
+      {
+        "id": 1,
+        "text": "Hey everyone, check the new design.",
+        "time": "9:00 AM",
+        "sender": "other"
+      },
+      {
+        "id": 2,
+        "text": "Looks great!",
+        "time": "9:15 AM",
+        "sender": "me"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Nusrat Jahan",
+    "avatar": "https://i.pravatar.cc/150?img=44",
+    "online": false,
+    "time": "3h",
+    "lastMessage": "Voice message",
+    "unread": 0,
+    "messages": [
+      {
+        "id": 1,
+        "text": "Are you free today?",
+        "time": "8:30 AM",
+        "sender": "other"
+      },
+      {
+        "id": 2,
+        "text": "Yes, tell me.",
+        "time": "8:35 AM",
+        "sender": "me"
+      },
+      {
+        "id": 3,
+        "text": "Voice message",
+        "time": "8:40 AM",
+        "sender": "other"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Family Group",
+    "avatar": "https://i.pravatar.cc/150?img=49",
+    "online": false,
+    "time": "Yesterday",
+    "lastMessage": "Mom: Call me when free",
+    "unread": 1,
+    "messages": [
+      {
+        "id": 1,
+        "text": "Good morning everyone!",
+        "time": "Yesterday",
+        "sender": "other"
+      },
+      {
+        "id": 2,
+        "text": "Call me when free",
+        "time": "Yesterday",
+        "sender": "other"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Sabbir Ahmed",
+    "avatar": "https://i.pravatar.cc/150?img=60",
+    "online": true,
+    "time": "5h",
+    "lastMessage": "Thanks for your help!",
+    "unread": 0,
+    "messages": [
+      {
+        "id": 1,
+        "text": "Can you help me with this?",
+        "time": "7:10 AM",
+        "sender": "other"
+      },
+      {
+        "id": 2,
+        "text": "Sure, send it over.",
+        "time": "7:15 AM",
+        "sender": "me"
+      },
+      {
+        "id": 3,
+        "text": "Thanks for your help!",
+        "time": "7:20 AM",
+        "sender": "other"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Mim Akter",
+    "avatar": "https://i.pravatar.cc/150?img=5",
+    "online": false,
+    "time": "Yesterday",
+    "lastMessage": "See you tomorrow ❤️",
+    "unread": 0,
+    "messages": [
+      {
+        "id": 1,
+        "text": "Are we meeting tomorrow?",
+        "time": "Yesterday",
+        "sender": "me"
+      },
+      {
+        "id": 2,
+        "text": "Yes, see you tomorrow ❤️",
+        "time": "Yesterday",
+        "sender": "other"
+      }
+    ]
+  }
+]
