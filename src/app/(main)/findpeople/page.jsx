@@ -2,7 +2,15 @@
 "use client";
 
 import { useState } from "react";
-import { Search, UserPlus, Check, X, Clock, Users } from "lucide-react";
+import {
+  Search,
+  UserPlus,
+  Check,
+  X,
+  Clock,
+  Users,
+  UserRound,
+} from "lucide-react";
 
 const peopleData = [
   { id: 1, name: "Nusrat Jahan", username: "@nusratj", color: "bg-rose-100" },
@@ -50,103 +58,128 @@ export default function FindPeople() {
   );
 
   const PersonAvatar = ({ person }) => (
-    <div className={`avatar placeholder`}>
-      <div className={`${person.color} text-gray-600 w-10 rounded-full`}>
-        <span className="text-sm font-semibold">
+    <div className="avatar placeholder shrink-0">
+      <div
+        className={`${person.color} flex w-10 h-10 sm:w-11 sm:h-11 items-center justify-center rounded-full text-gray-700`}
+      >
+        <span className="text-sm font-bold">
           {person.name.charAt(0)}
         </span>
       </div>
     </div>
   );
 
-  return (
-    <section className="w-full p-5 sm:p-6 rounded-xl border border-gray-200 bg-white">
-      {/* Header */}
-      <div className="mb-5">
-        
+  const tabs = [
+    {
+      id: "find",
+      label: "Find People",
+      icon: Users,
+    },
+    {
+      id: "received",
+      label: "Received",
+      icon: UserRound,
+      count: received.length,
+    },
+    {
+      id: "sent",
+      label: "Sent",
+      icon: Clock,
+      count: sent.length,
+    },
+  ];
 
-        <h2 className=" text-2xl font-bold text-gray-900">
+  return (
+    <section className="w-full rounded-xl sm:rounded-2xl border border-base-300/70 bg-base-100 p-3 sm:p-5 lg:p-6">
+
+      {/* Header */}
+      <div className="mb-5 sm:mb-6">
+        <h2 className="text-xl sm:text-2xl font-bold text-base-content">
           Find People
         </h2>
 
-        <p className="mt-1 text-sm text-base-content/50">
+        <p className="mt-1 text-xs sm:text-sm text-base-content/55">
           Discover people and grow your Chupchap community.
         </p>
       </div>
 
       {/* Tabs */}
-      <div className="tabs tabs-boxed mb-5 flex w-full flex-wrap gap-1 bg-base-200/60 p-1">
-        <button
-          onClick={() => setActiveTab("find")}
-          className={`tab flex-1 gap-2 ${
-            activeTab === "find"
-              ? "tab-active bg-red-500 text-white"
-              : ""
-          }`}
-        >
-          <Users size={16} />
-          Find People
-        </button>
+      <div className="tabs tabs-boxed mb-5 grid grid-cols-3 gap-1 bg-base-200/70 p-1 sm:flex sm:w-fit">
 
-        <button
-          onClick={() => setActiveTab("received")}
-          className={`tab flex-1 gap-2 ${
-            activeTab === "received"
-              ? "tab-active bg-red-500 text-white"
-              : ""
-          }`}
-        >
-          Received
-          <span className="badge badge-sm">
-            {received.length}
-          </span>
-        </button>
+        {tabs.map((tab) => {
+          const Icon = tab.icon;
 
-        <button
-          onClick={() => setActiveTab("sent")}
-          className={`tab flex-1 gap-2 ${
-            activeTab === "sent"
-              ? "tab-active bg-red-500 text-white"
-              : ""
-          }`}
-        >
-          Sent
-          <span className="badge badge-sm">
-            {sent.length}
-          </span>
-        </button>
+          return (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`tab flex h-10 min-w-0 gap-1.5 px-2 text-xs sm:h-11 sm:gap-2 sm:px-4 sm:text-sm transition-all duration-200 ${
+                activeTab === tab.id
+                  ? "tab-active bg-red-500 text-white font-semibold shadow-sm"
+                  : "text-base-content/65 hover:text-base-content"
+              }`}
+            >
+              <Icon size={16} className="shrink-0" />
+
+              <span className="truncate">
+                {tab.label}
+              </span>
+
+              {tab.count !== undefined && (
+                <span
+                  className={`badge badge-xs sm:badge-sm border-0 ${
+                    activeTab === tab.id
+                      ? "bg-white/20 text-white"
+                      : "bg-base-300 text-base-content"
+                  }`}
+                >
+                  {tab.count}
+                </span>
+              )}
+            </button>
+          );
+        })}
+
       </div>
 
       {/* Find People */}
       {activeTab === "find" && (
         <div>
-          <div className="relative mb-4">
+
+          {/* Search */}
+          <div className="relative mb-4 sm:mb-5">
             <Search
               size={17}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-base-content/40"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-base-content/40"
             />
+
             <input
               type="text"
               placeholder="Search by name or username..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="input input-bordered w-full bg-base-200/50 pl-10 focus:border-red-400 focus:outline-none"
+              className="input input-bordered h-11 sm:h-12 w-full bg-base-200/50 pl-10 text-sm focus:border-red-400 focus:outline-none"
             />
           </div>
 
+          {/* People List */}
           <div className="space-y-2">
+
             {filteredPeople.map((person) => (
               <div
                 key={person.id}
-                className="flex items-center justify-between gap-3 rounded-xl p-3 transition hover:bg-base-200/60"
+                className="flex items-center justify-between gap-2 sm:gap-3 rounded-xl border border-transparent p-2.5 sm:p-3 transition-all duration-200 hover:border-base-300 hover:bg-base-200/50"
               >
-                <div className="flex min-w-0 items-center gap-3">
+
+                <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
                   <PersonAvatar person={person} />
+
                   <div className="min-w-0">
-                    <h3 className="truncate text-sm font-semibold">
+                    <h3 className="truncate text-xs sm:text-sm font-semibold text-base-content">
                       {person.name}
                     </h3>
-                    <p className="text-xs text-base-content/50">
+
+                    <p className="mt-0.5 truncate text-[11px] sm:text-xs text-base-content/50">
                       {person.username}
                     </p>
                   </div>
@@ -154,19 +187,35 @@ export default function FindPeople() {
 
                 <button
                   onClick={() => sendRequest(person)}
-                  className="btn btn-sm border-0 bg-red-500 text-white hover:bg-red-600"
+                  title="Send friend request"
+                  aria-label={`Send request to ${person.name}`}
+                  className="btn btn-sm h-9 min-h-9 w-9 min-w-9 shrink-0 border-0 bg-red-500 px-0 text-white hover:bg-red-600 sm:w-auto sm:px-3"
                 >
-                  <UserPlus size={14} />
-                  Request
+                  <UserPlus size={16} />
+
+                  <span className="hidden sm:inline">
+                    Request
+                  </span>
                 </button>
+
               </div>
             ))}
 
             {filteredPeople.length === 0 && (
-              <p className="py-10 text-center text-sm text-base-content/50">
-                No people found.
-              </p>
+              <div className="py-12 text-center">
+                <Users
+                  size={32}
+                  className="mx-auto mb-2 text-base-content/25"
+                />
+                <p className="text-sm font-medium text-base-content/60">
+                  No people found.
+                </p>
+                <p className="mt-1 text-xs text-base-content/40">
+                  Try searching with another name.
+                </p>
+              </div>
             )}
+
           </div>
         </div>
       )}
@@ -174,85 +223,115 @@ export default function FindPeople() {
       {/* Received Requests */}
       {activeTab === "received" && (
         <div className="space-y-2">
+
           {received.length > 0 ? (
             received.map((person) => (
               <div
                 key={person.id}
-                className="flex items-center justify-between gap-3 rounded-xl p-3 transition hover:bg-base-200/60"
+                className="flex items-center justify-between gap-2 sm:gap-3 rounded-xl border border-transparent p-2.5 sm:p-3 transition-all hover:border-base-300 hover:bg-base-200/50"
               >
-                <div className="flex min-w-0 items-center gap-3">
+
+                <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
                   <PersonAvatar person={person} />
+
                   <div className="min-w-0">
-                    <h3 className="truncate text-sm font-semibold">
+                    <h3 className="truncate text-xs sm:text-sm font-semibold">
                       {person.name}
                     </h3>
-                    <p className="text-xs text-base-content/50">
+
+                    <p className="mt-0.5 text-[11px] sm:text-xs text-base-content/50">
                       Wants to connect
                     </p>
                   </div>
                 </div>
 
-                <div className="flex shrink-0 gap-2">
+                <div className="flex shrink-0 gap-1.5 sm:gap-2">
+
                   <button
                     onClick={() => acceptRequest(person)}
-                    className="btn btn-xs border-0 bg-red-500 text-white hover:bg-red-600"
+                    title="Accept request"
+                    aria-label={`Accept ${person.name}'s request`}
+                    className="btn btn-sm h-9 min-h-9 w-9 min-w-9 border-0 bg-red-500 px-0 text-white hover:bg-red-600 sm:w-auto sm:px-3"
                   >
-                    <Check size={13} />
-                    Accept
+                    <Check size={16} />
+                    <span className="hidden sm:inline">Accept</span>
                   </button>
 
                   <button
                     onClick={() => declineRequest(person)}
-                    className="btn btn-xs bg-base-200 text-base-content hover:bg-base-300"
+                    title="Decline request"
+                    aria-label={`Decline ${person.name}'s request`}
+                    className="btn btn-sm h-9 min-h-9 w-9 min-w-9 border-0 bg-base-200 px-0 text-base-content hover:bg-base-300 sm:w-auto sm:px-3"
                   >
-                    <X size={13} />
-                    Decline
+                    <X size={16} />
+                    <span className="hidden sm:inline">Decline</span>
                   </button>
+
                 </div>
               </div>
             ))
           ) : (
-            <p className="py-10 text-center text-sm text-base-content/50">
-              No pending requests.
-            </p>
+            <div className="py-12 text-center">
+              <UserRound
+                size={32}
+                className="mx-auto mb-2 text-base-content/25"
+              />
+              <p className="text-sm font-medium text-base-content/60">
+                No pending requests.
+              </p>
+            </div>
           )}
+
         </div>
       )}
 
       {/* Sent Requests */}
       {activeTab === "sent" && (
         <div className="space-y-2">
+
           {sent.length > 0 ? (
             sent.map((person) => (
               <div
                 key={person.id}
-                className="flex items-center justify-between gap-3 rounded-xl p-3 transition hover:bg-base-200/60"
+                className="flex items-center justify-between gap-2 sm:gap-3 rounded-xl border border-transparent p-2.5 sm:p-3 transition-all hover:border-base-300 hover:bg-base-200/50"
               >
-                <div className="flex min-w-0 items-center gap-3">
+
+                <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
                   <PersonAvatar person={person} />
+
                   <div className="min-w-0">
-                    <h3 className="truncate text-sm font-semibold">
+                    <h3 className="truncate text-xs sm:text-sm font-semibold">
                       {person.name}
                     </h3>
-                    <p className="text-xs text-base-content/50">
+
+                    <p className="mt-0.5 text-[11px] sm:text-xs text-base-content/50">
                       {person.username}
                     </p>
                   </div>
                 </div>
 
-                <span className="badge badge-warning badge-outline gap-1">
+                <span className="badge badge-warning badge-outline h-7 shrink-0 gap-1 px-2 text-[10px] sm:text-xs">
                   <Clock size={12} />
                   Pending
                 </span>
+
               </div>
             ))
           ) : (
-            <p className="py-10 text-center text-sm text-base-content/50">
-              You haven't sent any requests.
-            </p>
+            <div className="py-12 text-center">
+              <Clock
+                size={32}
+                className="mx-auto mb-2 text-base-content/25"
+              />
+              <p className="text-sm font-medium text-base-content/60">
+                You haven't sent any requests.
+              </p>
+            </div>
           )}
+
         </div>
       )}
+
     </section>
   );
 }
